@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | Two-Wheeler Spare Parts</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">Spare<span>Parts</span></a>
+      <nav>
+        <ul class="nav">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="cart.html">Cart <span class="cart-count" aria-label="Items in cart">0</span></a></li>
+          <li><a href="login.html">Login</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main form-page">
+    <div class="form-card">
+      <h1>Login</h1>
+      <form id="login-form" novalidate>
+        <div class="form-group">
+          <label for="login-email">Email</label>
+          <input type="email" id="login-email" name="email" placeholder="you@example.com" required>
+          <span class="error-msg" id="login-email-error" aria-live="polite"></span>
+        </div>
+        <div class="form-group">
+          <label for="login-password">Password</label>
+          <input type="password" id="login-password" name="password" placeholder="••••••••" required>
+          <span class="error-msg" id="login-password-error" aria-live="polite"></span>
+        </div>
+        <span class="error-msg" id="login-form-error" aria-live="polite"></span>
+        <button type="submit" class="btn btn-primary">Login</button>
+      </form>
+      <p class="form-footer">
+        Don't have an account? <a href="signup.html">Sign up</a>
+      </p>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    (function () {
+      var form = document.getElementById('login-form');
+      var emailInput = document.getElementById('login-email');
+      var passwordInput = document.getElementById('login-password');
+      var emailError = document.getElementById('login-email-error');
+      var passwordError = document.getElementById('login-password-error');
+      var formError = document.getElementById('login-form-error');
+
+      function showError(el, msg) {
+        if (el) { el.textContent = msg; el.style.display = msg ? 'block' : 'none'; }
+      }
+
+      function setInputError(input, hasError) {
+        if (input) input.classList.toggle('error', !!hasError);
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        showError(emailError, '');
+        showError(passwordError, '');
+        showError(formError, '');
+        setInputError(emailInput, false);
+        setInputError(passwordInput, false);
+
+        var email = (emailInput && emailInput.value) ? emailInput.value.trim() : '';
+        var password = passwordInput ? passwordInput.value : '';
+
+        var valid = true;
+        if (!email) {
+          showError(emailError, 'Email is required.');
+          setInputError(emailInput, true);
+          valid = false;
+        } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          showError(emailError, 'Enter a valid email address.');
+          setInputError(emailInput, true);
+          valid = false;
+        }
+        if (!password) {
+          showError(passwordError, 'Password is required.');
+          setInputError(passwordInput, true);
+          valid = false;
+        }
+
+        if (!valid) return;
+
+        var user = typeof loginUser !== 'undefined' && loginUser(email, password);
+        if (user) {
+          window.location.href = 'index.html';
+        } else {
+          showError(formError, 'Invalid email or password. Sign up if you don\'t have an account.');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

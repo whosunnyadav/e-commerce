@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign up | Two-Wheeler Spare Parts</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">Spare<span>Parts</span></a>
+      <nav>
+        <ul class="nav">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="cart.html">Cart <span class="cart-count" aria-label="Items in cart">0</span></a></li>
+          <li><a href="login.html">Login</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main form-page">
+    <div class="form-card">
+      <h1>Sign up</h1>
+      <form id="signup-form" novalidate>
+        <div class="form-group">
+          <label for="signup-name">Name</label>
+          <input type="text" id="signup-name" name="name" placeholder="Your name" required>
+          <span class="error-msg" id="signup-name-error" aria-live="polite"></span>
+        </div>
+        <div class="form-group">
+          <label for="signup-email">Email</label>
+          <input type="email" id="signup-email" name="email" placeholder="you@example.com" required>
+          <span class="error-msg" id="signup-email-error" aria-live="polite"></span>
+        </div>
+        <div class="form-group">
+          <label for="signup-password">Password</label>
+          <input type="password" id="signup-password" name="password" placeholder="Min 6 characters" required minlength="6">
+          <span class="error-msg" id="signup-password-error" aria-live="polite"></span>
+        </div>
+        <div class="form-group">
+          <label for="signup-confirm">Confirm password</label>
+          <input type="password" id="signup-confirm" name="confirm" placeholder="Repeat password" required>
+          <span class="error-msg" id="signup-confirm-error" aria-live="polite"></span>
+        </div>
+        <span class="error-msg" id="signup-form-error" aria-live="polite"></span>
+        <button type="submit" class="btn btn-primary">Sign up</button>
+      </form>
+      <p class="form-footer">
+        Already have an account? <a href="login.html">Login</a>
+      </p>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    (function () {
+      var form = document.getElementById('signup-form');
+      var nameInput = document.getElementById('signup-name');
+      var emailInput = document.getElementById('signup-email');
+      var passwordInput = document.getElementById('signup-password');
+      var confirmInput = document.getElementById('signup-confirm');
+      var nameError = document.getElementById('signup-name-error');
+      var emailError = document.getElementById('signup-email-error');
+      var passwordError = document.getElementById('signup-password-error');
+      var confirmError = document.getElementById('signup-confirm-error');
+      var formError = document.getElementById('signup-form-error');
+
+      function showError(el, msg) {
+        if (el) { el.textContent = msg; el.style.display = msg ? 'block' : 'none'; }
+      }
+
+      function setInputError(input, hasError) {
+        if (input) input.classList.toggle('error', !!hasError);
+      }
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        showError(nameError, '');
+        showError(emailError, '');
+        showError(passwordError, '');
+        showError(confirmError, '');
+        showError(formError, '');
+        setInputError(nameInput, false);
+        setInputError(emailInput, false);
+        setInputError(passwordInput, false);
+        setInputError(confirmInput, false);
+
+        var name = nameInput ? nameInput.value.trim() : '';
+        var email = emailInput ? emailInput.value.trim() : '';
+        var password = passwordInput ? passwordInput.value : '';
+        var confirm = confirmInput ? confirmInput.value : '';
+
+        var valid = true;
+        if (!name) {
+          showError(nameError, 'Name is required.');
+          setInputError(nameInput, true);
+          valid = false;
+        }
+        if (!email) {
+          showError(emailError, 'Email is required.');
+          setInputError(emailInput, true);
+          valid = false;
+        } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+          showError(emailError, 'Enter a valid email address.');
+          setInputError(emailInput, true);
+          valid = false;
+        }
+        if (!password) {
+          showError(passwordError, 'Password is required.');
+          setInputError(passwordInput, true);
+          valid = false;
+        } else if (password.length < 6) {
+          showError(passwordError, 'Password must be at least 6 characters.');
+          setInputError(passwordInput, true);
+          valid = false;
+        }
+        if (password !== confirm) {
+          showError(confirmError, 'Passwords do not match.');
+          setInputError(confirmInput, true);
+          valid = false;
+        }
+
+        if (!valid) return;
+
+        if (typeof setUser === 'function') {
+          setUser({ name: name, email: email, password: password });
+        }
+        if (typeof showToast === 'function') showToast('Account created. Redirecting...', 'success');
+        setTimeout(function () {
+          window.location.href = 'index.html';
+        }, 800);
+      });
+    })();
+  </script>
+</body>
+</html>
